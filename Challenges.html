@@ -1,14 +1,16 @@
-<!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans">
     <title>Weight Loss Challenges</title>
     <style>
         /* CSS for styling the page */
         body {
             background-color: rgb(219, 173, 21);
-            background-image: url('Workout.jpg'); /* Replace 'background.jpg' with the path to your image */
-            background-size: cover; /* Ensures the image covers the entire background */
+            background-image: url('Workout.jpg');
             background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            font-family: 'Open Sans', sans-serif;
         }
 
         .container {
@@ -21,16 +23,16 @@
         }
 
         .container img {
-            width: 150px; /* Adjust the width of the image */
-            height: 100px; /* Adjust the height of the image */
+            width: 150px; 
+            height: 100px; 
         }
 
         .image-container {
-            margin-right: 100px; /* Add some space between the image containers */
+            margin-right: 100px; /* will add some space between the image containers */
         }
 
         .image-container1 {
-            margin-left: 100px; /* Add some space between the image containers */
+            margin-left: 100px; /* will add some space between the image containers */
         }
 
         .heading-container {
@@ -38,50 +40,69 @@
             align-items: center;
         }
 
-        .heading-container h1 {
-            margin: 0; /* Remove margin for the heading */
+        .challenges-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Center the columns horizontally */
         }
 
-        #myChallenges {
-            margin-top: 1px;
-        }
-
-        .completed {
-            text-decoration: line-through;
-        }
-
-        ul {
-            list-style-type: none;
-            padding: 0;
+        .column {
+            width:40%; /* 2 columns per row */
+            margin: 40px; /* Add spacing between columns */
+            text-align: center;
         }
 
         table {
-            border-collapse: collapse;
-            width: 1800px;
-            position: relative;
+            border-collapse: separate;
+            border-spacing: 10px; /* Adjust the spacing between cells */
+            width: 100%;
+            border: 1px solid #000000; /* Add a border around the table */
+            border-radius: 10px; /* Rounded corners */
+            background-color: #fff;
         }
 
-        th, td {
+        h1{
+            text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
+            color: #415D43;
+            
+        }
+
+        td {
             border: 1px solid black;
             padding: 8px;
             text-align: left;
             position: relative;
             background-color: #fffffff8;
             vertical-align: top;
+            min-width: 80px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
         }
+        
+        th{
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, #F7ECE1, #8D86C9);
+            text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
+            vertical-align: top;
+            border-radius: 10px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+
+        }
+
+        td:hover, th:hover {
+        background-color: #f1f1f1;
+        transition: background-color 0.3s;
+}
 
         .challenge-text {
             display: inline-block;
-            width: 100%; /* Adjust the width as needed */
+            width: 97%; /* Adjust the width as needed */
+            word-wrap: break-word; /* Allow long text to wrap within the column */
         }
 
-        th {
-            background-color: #f2f2f2;
-        }
-
-        .tip {
-            display: none;
-        }
 
         #homeButton {
             background: white;
@@ -114,146 +135,445 @@
                 <img src="One, two! One, two!.gif" alt="Image description">
             </div>
         </div>
-        <table>
-            <tr>
-                <th>Difficulty</th>
-                <th>Challenges</th>
-                <th>My Challenges</th>
-                <th>Challenge Tips</th>
-            </tr>
-            <tr>
-                <td>
-                    <label for "difficulty">Select Difficulty:</label>
-                    <select id="difficulty">
-                        <option value="easy">Easy</option>
-                        <option value="medium">Medium</option>
-                        <option value="hard">Hard</option>
-                        <option value="advanced">Advanced</option>
-                        <option value="expert">Expert</option>
-                    </select>
-                    <button id="showChallenges">Show Challenges</button>
-                </td>
-                <td>
-                    <div id="challenges"></div>
-                </td>
-                <td>
-                    <ul id="myChallenges"></ul>
-                </td>
-                <td>
-                    <ul id="challengeTipsList"></ul>
-                </td>
-            </tr>
-        </table>
+
+        <div class="challenges-container">
+            <div class="column">
+                <table class="styled-table">
+                    <tr>
+                        <th>Easy</th>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Walking Challenge: Walk for 30 minutes every day for a week.
+                            <br>
+                            <span>&#8226; Tip: Find a scenic route to make it more enjoyable.
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Plank Challenge: Hold a plank for 30 seconds, gradually increasing by 5 seconds each day for a week.
+                            <br>
+                            <span>&#8226; Tip: Focus on maintaining proper form to avoid injury.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Squat Challenge: Do 50 squats daily for a week.
+                            <br>
+                            <span>&#8226; Tip: Keep your knees behind your toes to protect your joints.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Push-Up Challenge: Complete 10 push-ups daily for a week.
+                            <br>
+                            <span>&#8226; Tip: Modify push-ups on your knees if needed, and focus on your chest and core.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Jumping Jacks Challenge: Perform 100 jumping jacks in a single session.
+                            <br>
+                            <span>&#8226; Tip: Land softly to reduce impact on your joints.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Lunges Challenge: Do 20 alternating lunges per leg daily for a week.
+                            <br>
+                            <span>&#8226; Tip: Maintain a straight posture and engage your core.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Wall Sit Challenge: Hold a wall sit for 30 seconds, increasing by 5 seconds each day for a week.
+                            <br>
+                            <span>&#8226; Tip: Keep your back against the wall and thighs parallel to the ground.
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Burpee Challenge: Complete 5 burpees daily for a week.
+                            <br>
+                            <span>&#8226; Tip: Focus on controlled movements to prevent injury.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Calf Raise Challenge: Do 20 calf raises daily for a week.
+                            <br>
+                            <span>&#8226; Tip: Use a step or platform to increase the range of motion.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Bicycle Crunch Challenge: Perform 15 bicycle crunches per side daily for a week.
+                            <br>
+                            <span>&#8226; Tip: Engage your core muscles and avoid pulling on your neck.</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="column">
+                <table>
+                    <tr>
+                        <th>Medium</th>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Running Challenge: Run 2 miles without stopping.
+                            <br>
+                            <span>&#8226; Tip: Start at a comfortable pace and gradually increase your distance.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Push-Up and Sit-Up Combo Challenge: Do 20 push-ups and 20 sit-ups daily for a week.
+                            <br>
+                            <span>&#8226; Tip: Maintain good form and proper breathing throughout.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Plank and Side Plank Challenge: Hold a plank for 1 minute and side plank for 30 seconds on each side daily for a week.
+                            <br>
+                            <span>&#8226; Tip: Focus on keeping a strong core and hip position.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Jump Rope Challenge: Jump rope for 10 minutes without tripping.
+                            <br>
+                            <span>&#8226; Tip: Start slow and increase your speed as you get comfortable.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Dumbbell Squat Challenge: Do 50 dumbbell squats with proper form.
+                            <br>
+                            <span>&#8226; Tip: Use weights that challenge you without sacrificing form.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Burpee and Mountain Climber Combo Challenge: Complete 10 burpees and 20 mountain climbers daily for a week.
+                            <br>
+                            <span>&#8226; Tip: Maintain a steady pace for better endurance.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Pull-Up Challenge: Perform 5 pull-ups (with assistance if needed) daily for a week.
+                            <br>
+                            <span>&#8226; Tip: Focus on your back muscles and controlled movements.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Kettlebell Swing Challenge: Swing a kettlebell for 10 minutes.
+                            <br>
+                            <span>&#8226; Tip: Maintain a strong hip hinge and use proper kettlebell technique.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Box Jumps Challenge: Do 20 box jumps (using a sturdy surface) in a single session.
+                            <br>
+                            <span>&#8226; Tip: Start with a lower platform and progress gradually.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Rowing Challenge: Row 2,000 meters on a rowing machine.
+                            <br>
+                            <span>&#8226; Tip: Maintain proper rowing technique for efficiency and safety.</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="column">
+                <table>
+                    <tr>
+                        <th>Hard</th>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Half-Marathon Challenge: Run a half marathon (13.1 miles) within a month.
+                            <br>
+                            <span>&#8226; Tip: Train with a running plan and pace yourself during the race.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            100 Push-Up Challenge: Complete 100 push-ups in a single session.
+                            <br>
+                            <span>&#8226; Tip: Break them into sets to maintain proper form and prevent fatigue.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Advanced Yoga Challenge: Master advanced yoga poses like headstands and arm balances.
+                            <br>
+                            <span>&#8226; Tip: Seek guidance from a certified yoga instructor for safety.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Hill Sprint Challenge: Sprint up a steep hill for 10 repetitions.
+                            <br>
+                            <span>&#8226; Tip: Warm up thoroughly and use proper sprinting form.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            CrossFit WOD Challenge: Complete a challenging CrossFit workout of the day (WOD).
+                            <br>
+                            <span>&#8226; Tip: Start with a scaled version if you're new to CrossFit.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Handstand Push-Up Challenge: Perform 10 handstand push-ups.
+                            <br>
+                            <span>&#8226; Tip: Develop shoulder and core strength before attempting this.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Plyometric Box Jump Challenge: Do 50 plyometric box jumps in one session.
+                            <br>
+                            <span>&#8226; Tip: Use a safe and sturdy box, and focus on explosive power.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Barbell Deadlift Challenge: Lift your body weight in a barbell deadlift.
+                            <br>
+                            <span>&#8226; Tip: Ensure proper form and start with lighter weights to build strength.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Ironman Triathlon Challenge: Train for and complete an Ironman triathlon.
+                            <br>
+                            <span>&#8226; Tip: Seek professional coaching and follow a structured training plan.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Rock Climbing Challenge: Conquer a challenging rock climbing route.
+                            <br>
+                            <span>&#8226; Tip: Begin with indoor climbing and take lessons to improve technique and safety.</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="column">
+                <table>
+                    <tr>
+                        <th>Advanced</th>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Ultra Marathon Challenge: Run an ultra marathon (50K or more) within a year.
+                            <br>
+                            <span>&#8226; Tip: Extensive training and nutrition planning are crucial.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            1000-Rep Challenge: Perform 1000 reps of various exercises in a single day.
+                            <br>
+                            <span>&#8226; Tip: Break this into multiple sessions or focus on different muscle groups.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Gymnastics Strength Challenge: Master advanced gymnastics moves like the planche or muscle-up.
+                            <br>
+                            <span>&#8226; Tip: Progression and consistent practice are essential.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            100-Mile Cycling Challenge: Cycle 100 miles in one day.
+                            <br>
+                            <span>&#8226; Tip: Plan your route and ensure proper nutrition and hydration.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Triathlon X Challenge: Train for and complete a challenging ultra-distance triathlon.
+                            <br>
+                            <span>&#8226; Tip: Professional coaching and meticulous preparation are necessary.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Olympic Weightlifting Challenge: Achieve proficiency in Olympic weightlifting techniques.
+                            <br>
+                            <span>&#8226; Tip: Seek a certified coach for proper instruction.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Iron Cross Challenge: Master the Iron Cross on gymnastic rings.
+                            <br>
+                            <span>&#8226; Tip: This is an extremely advanced move; consult a gymnastics coach.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Boulder V8 Challenge: Conquer a V8 bouldering problem in rock climbing.
+                            <br>
+                            <span>&#8226; Tip: Advanced climbing techniques and finger strength are required.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            World's Toughest Mudder Challenge: Participate in the World's Toughest Mudder event.
+                            <br>
+                            <span>&#8226; Tip: Train in all-terrain conditions and for long-duration obstacles.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Powerlifting Total Challenge: Achieve a high powerlifting total (squat, bench press, deadlift).
+                            <br>
+                            <span>&#8226; Tip: Work with a powerlifting coach to optimize your lifts and technique.</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="column">
+                <table>
+                    <tr>
+                        <th>Expert</th>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Deca Ironman Challenge: Complete ten Ironman triathlons in ten days.
+                            <br>
+                            <span>&#8226; Tip: Elite-level training and recovery strategies are essential.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            1000-Pound Club Challenge: Achieve a 1000-pound total in the squat, bench press, and deadlift.
+                            <br>
+                            <span>&#8226; Tip: Work with a powerlifting coach to maximize your strength.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Everest Summit Challenge: Climb Mount Everest or another challenging peak.
+                            <br>
+                            <span>&#8226; Tip: This requires extensive mountaineering training and experience.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Ultra-Endurance Adventure Race Challenge: Participate in a multi-day ultra-endurance adventure race.
+                            <br>
+                            <span>&#8226; Tip: Elite training, nutrition, and navigation skills are vital.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Free Solo Climbing Challenge: Master free solo climbing on advanced routes.
+                            <br>
+                            <span>&#8226; Tip: Only attempt this with extensive climbing experience and expert guidance.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            World's Strongest Man Challenge: Compete in the World's Strongest Man competition.
+                            <br>
+                            <span>&#8226; Tip: Work with a professional strongman coach and follow a specialized program.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            100-Mile Ultramarathon Challenge: Run a 100-mile ultramarathon in a challenging terrain.
+                            <br>
+                            <span>&#8226; Tip: Train extensively, refine nutrition, and build mental resilience.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Extreme CrossFit Games Challenge: Qualify for and compete in the CrossFit Games.
+                            <br>
+                            <span>&#8226; Tip: Train like an elite athlete and follow a comprehensive CrossFit program.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Grand Canyon Rim-to-Rim-to-Rim Challenge: Hike or run across the Grand Canyon and back in one day.
+                            <br>
+                            <span>&#8226; Tip: Be prepared for extreme conditions and rugged terrain.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="challenge-text">
+                            Double Deca Ironman Challenge: Complete twenty Ironman triathlons in twenty days.
+                            <br>
+                            <span>&#8226; Tip: This is an extreme challenge; professional coaching, nutrition, and mental preparation are paramount.</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <select id="challenge">
+            <option>Please select a challenge</option>
+            <!-- Add 50 challenge options here -->
+            <option>Challenge 1</option>
+            <option>Challenge 2</option>
+            <!-- Add more options as needed -->
+        </select>
+
+        <button id = "submit" type="submit">Submit Challenge</button>
 
         <button id="homeButton" onclick="location.href='home.html';">
             <img src="logo.png" alt="Home">
         </button>
     </div>
-</body>
-</html>
-
-
 
     <script>
-        // JavaScript for displaying and managing challenges
-        const challenges = {
-            easy: ["Walking Challenge: Walk for 30 minutes every day for a week   ", "Plank Challenge: Hold a plank for 30 seconds, gradually increasing by 5 seconds each day for a week   ", "Squat Challenge: Do 50 squats daily for a week   ", "Push-Up Challenge: Complete 10 push-ups daily for a week   ", "Jumping Jacks Challenge: Perform 100 jumping jacks in a single session   ", "Lunges Challenge: Do 20 alternating lunges per leg daily for a week   ", "Wall Sit Challenge: Hold a wall sit for 30 seconds, increasing by 5 seconds each day for a week   ", "Burpee Challenge: Complete 5 burpees daily for a week   ", "Calf Raise Challenge: Do 20 calf raises daily for a week   ", "Bicycle Crunch Challenge: Perform 15 bicycle crunches per side daily for a week   "],
-            medium: ["Challenge 11", "Challenge 12", "Challenge 13", "Challenge 14", "Challenge 15", "Challenge 16", "Challenge 17", "Challenge 18", "Challenge 19", "Challenge 20"],
-            hard: ["Challenge 21", "Challenge 22", "Challenge 23", "Challenge 24", "Challenge 25","Challenge 26", "Challenge 27", "Challenge 28", "Challenge 29", "Challenge 30"],
-            advanced: ["Challenge 31", "Challenge 32", "Challenge 33", "Challenge 34", "Challenge 35","Challenge 36", "Challenge 37", "Challenge 38", "Challenge 39", "Challenge 40"],
-            expert: ["Challenge 41", "Challenge 42", "Challenge 43", "Challenge 44", "Challenge 45","Challenge 46", "Challenge 47", "Challenge 48", "Challenge 49", "Challenge 50"]
-        };
-
-        const challengeTips = {
-            "Walking Challenge: Walk for 30 minutes every day for a week   ": "Tip for Walking Challenge: Find a scenic route to make it more enjoyable",
-            "Challenge 2": "Tip for Challenge 2: Focus on maintaining proper form to avoid injury",
-            "Challenge 3": "Tip for Challenge 3: Keep your knees behind your toes to protect your joints",
-            // Add tips for other challenges here
-        };
-
-        const challengeTipElements = {}; // To store tip elements by challenge
-
-        document.getElementById("showChallenges").addEventListener("click", function() {
-            const difficulty = document.getElementById("difficulty").value;
-            const challengesList = challenges[difficulty];
-            const challengesDiv = document.getElementById("challenges");
-            challengesDiv.innerHTML = "";
-            challengesDiv.style.listStyleType = "none"; // Remove bullet points
-
-            challengesList.forEach(challenge => {
-                const challengeItem = document.createElement("li");
-                const challengeCheckbox = document.createElement("input");
-                
-                const challengeTextSpan = document.createElement("span");
-                challengeTextSpan.textContent = challenge;
-                challengeTextSpan.classList.add("challenge-text");
-                
-                challengeItem.appendChild(challengeTextSpan);
-                // Create a button to add the challenge to "My Challenges" list with a tip
-                const addButton = document.createElement("button");
-                addButton.textContent = "Add to My Challenges";
-                addButton.classList.add("add-button");
-                addButton.addEventListener("click", function() {
-                    const myChallengesList = document.getElementById("myChallenges");
-                    const addedChallenge = document.createElement("li");
-                    const addedCheckbox = document.createElement("input");
-                    addedCheckbox.type = "checkbox";
-                    addedChallenge.appendChild(addedCheckbox);
-                    addedChallenge.appendChild(document.createTextNode(challenge));
-                    displayChallengeTip(challenge);
-                    addedChallenge.appendChild(createDeleteButton(challenge)); // Add delete button
-                    myChallengesList.appendChild(addedChallenge);
-
-                    addedCheckbox.addEventListener("change", function () {
-                    if (addedCheckbox.checked) {
-                        addedChallenge.classList.add("completed");
-                    } else {
-                        addedChallenge.classList.remove("completed");
-                    }
-                });
-                });
-                challengeItem.appendChild(addButton);
-
-                // Add the challenge item to the "challenges" section
-                challengesDiv.appendChild(challengeItem);
-            });
+         document.getElementById('submit').addEventListener('click', function(event) {
+          event.preventDefault(); // Prevent page refresh
+    
+          const challenge = document.getElementById('challenge').value;
+          
+          // Send a POST request to the backend
+          fetch('/MyDBchallenges', {
+            method: 'POST',
+            headers: 
+            {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify
+            ({
+              challenge: challenge,
+            }),
+            responseType: 'json',
+          })
+          .then(response => response.json())
+          .then(data => {
+            console.log('Challenge created:', data);
+    
+            alert('Challenge created successfully!');
+            // Clear the form fields
+            document.getElementById('challenge').value = '';
+          })
+          .catch(error => {
+            console.error('Error creating challenge:', error);
+            
+            alert('An error occurred while creating the challenge.');
+          });
         });
-
-        // Function to create a delete button for a challenge
-        function createDeleteButton(challenge) {
-            const deleteButton = document.createElement("button");
-            deleteButton.textContent = "Delete";
-            deleteButton.classList.add("delete-button");
-            deleteButton.addEventListener("click", function() {
-                const listItem = deleteButton.parentElement;
-                const myChallengesList = document.getElementById("myChallenges");
-                myChallengesList.removeChild(listItem);
-                hideChallengeTip(challenge); // Hide the corresponding challenge's tip
-            });
-            return deleteButton;
-        }
-
-        // Function to display a challenge tip
-        function displayChallengeTip(challenge) {
-            const challengeTipsDiv = document.getElementById("challengeTipsList");
-            const tip = challengeTips[challenge];
-            if (tip) {
-                const tipItem = document.createElement("li");
-                tipItem.textContent = tip;
-                challengeTipsDiv.appendChild(tipItem);
-                challengeTipsDiv.style.display = "block";
-                challengeTipElements[challenge] = tipItem; // Store the tip element
-            }
-        }
-
-        // Function to hide a challenge tip
-        function hideChallengeTip(challenge) {
-            const tipElement = challengeTipElements[challenge];
-            if (tipElement) {
-                tipElement.style.display = "none";
-                delete challengeTipElements[challenge]; // Remove the stored tip element
-            }
-        }
-    </script>
+      </script>
 </body>
 </html>

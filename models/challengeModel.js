@@ -14,4 +14,4 @@ const challengeSchema = mongoose.Schema(
 ) 
 
 const Challenge = mongoose.model('Challenge', challengeSchema)
-module.exports = Challenge;
+module.exports = Challenge; 
