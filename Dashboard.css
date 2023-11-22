@@ -31,6 +31,13 @@ body {
     top: 573px;
     left: 957px;
 }
+.Logo-icon {
+    width: 120px;
+    height: 150px;
+    position: absolute;
+    top: 530px;
+    left: 635px;
+}
 .challenges-icon {
     width: 120px;
     height: 120px;
