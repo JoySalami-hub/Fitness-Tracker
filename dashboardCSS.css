@@ -1,0 +1,74 @@
+body{
+    background-color: rgb(247, 195, 136);
+}
+.box{
+    border: 3px solid;
+    font-size: 2em;
+    width: 200px;
+    height: 40px;
+    text-align: center;
+    margin: auto;
+}
+.box1{
+    border: 3px solid;
+    font-size: 2em;
+    width: 1000px;
+    height: 200px;
+    text-align: center;
+    margin: auto;
+}
+.container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center; 
+    justify-content:space-evenly;
+    column-gap: 1em;
+    row-gap: 1em;
+}
+.box3{
+    border: 3px solid;
+    font-size: 2em;
+    width: 100px;
+    height: 400px;
+    text-align: center;
+    /*margin: auto;*/
+}
+/*img.avatar{
+    height: 130px;
+    width: 300px;
+    align-items: center;
+}
+*/
+.icons{
+    display: flex;
+    justify-content: space-evenly;  
+}
+.container2{
+    margin-left: auto;
+    display: flex;
+    justify-content: space-evenly;
+    column-gap: 2em;
+    row-gap: 2em;
+
+}
+.fa-solid.fa-bed-pulse.fa-1x{
+    color: dodgerblue;
+}
+.fa-solid.fa-utensils.fa-1x{
+    color: rgb(0, 108, 7);
+}
+.fa-solid.fa-chart-line.fa-3x{
+    color: red;
+}
+.fa-solid.fa-bullseye.fa-3x{
+    color: red;
+}
+.fa-solid.fa-dumbbell.fa-3x{
+    color: rgb(64, 161, 83);
+}
+.fa-solid.fa-person-running.fa-3x{
+    color: rgb(64, 161, 83);
+}
+.fa-solid.fa-user.fa-2x{
+    align-items:flex-end;
+}

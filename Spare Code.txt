@@ -1,0 +1,87 @@
+html:
+
+        <div class="container"> 
+                <div class="box" id="box1"> Box 1</div>
+                <div class="box" id="box2"> Box 2</div>
+               
+        </div>
+
+css:
+
+.container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center; 
+    justify-content: space-between;
+    border: 1px solid black;
+    column-gap: 2em;
+    row-gap: 2em;
+}
+.box{
+    border: 5px solid;
+    font-size: 5em;
+    width: 250px;
+    height: 250px;
+    text-align: center;
+    
+}
+#box1{
+    background-color: rgb(255, 255, 255);
+    margin-bottom: 50px;
+}
+#box2{
+    background-color: rgb(166, 160, 174);
+    margin-bottom: 50px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center; 
+    justify-content: space-between;
+   /*border: 1px solid black;*/
+    column-gap: 2em;
+    row-gap: 2em;
+
+
+
+
+
+    username field
+        <input type="text" placeholder="Enter Username" name="uname" required>
+
+
+        input[type=text], input[type=password] {
+    width: 100%;
+    padding: 12px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+
+
+  <div class="container2">
+        <i class="fa-solid fa-book-medical"></i>
+        <div class="box6"></div>
+    </div>
+    
+    <div class="container3">
+        <i class="fa-regular fa-lock"></i>
+    </div> -->
+
+
