@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Populate workout options (replace with your own data)
     function populateWorkouts() {
-      const workoutOptions = ["Cardio", "Strength", "Yoga", "HIIT"];
+      const workoutOptions = ["Warm-Up/Cooldown", "Cardio", "Strength", "Yoga", "HIIT", "Pilates", "Streching", "Kickboxing", "Agility", "Kettlebell"];
 
       workoutOptions.forEach((workout) => {
         const option = document.createElement("div");
@@ -56,6 +56,16 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.appendChild(toggleButton);
 
     const videoURLs = {
+      "Warm-Up/Cooldown": [
+        { videoURL: "https://www.youtube.com/embed/sBXkZlQPC2U?si=cTnxQiPQT4Pet4NP", videoName: "Full Body Mobility for Healthy Movement" },
+        { videoURL: "https://www.youtube.com/embed/zdXZDuVX0nU?si=YXVVkhJaGJEkXKlp", videoName: "Beginner-Friendly Cardio Warm Up" },
+        { videoURL: "https://www.youtube.com/embed/V8QQ_bYgWUw?si=gCiFu-X4O8HIwH_E", videoName: "Restorative Bodyweight Workout" },
+        { videoURL: "https://www.youtube.com/embed/JXIzvis8jmg?si=8yp9lxDqky9kZtf8", videoName: "Active Stretch Flow for Hips, Core, and Lower Body" },
+        { videoURL: "https://www.youtube.com/embed/sF9C-wqtWzc?si=CU1uXIySLPBUBGi5", videoName: "Total Body Cardio Warm Up Workout to Wake up the Body and Mind" },
+        { videoURL: "https://www.youtube.com/embed/Y5oUCerpt2Y?si=YccwA9VSmQlBJNtz", videoName: "Upper Body Warm Up" },
+        { videoURL: "https://www.youtube.com/embed/b-G7zNSmrhk?si=9pXQrMp1zpguIPPy", videoName: "Feel Good Cardio Burst " },
+        { videoURL: "https://www.youtube.com/embed/4ugy0hEQ268?si=nWlMxBkc2NzFs0EU", videoName: "Energy Boosting Cardio Jumpstart" },
+      ],
       Cardio: [
         { videoURL: "https://www.youtube.com/embed/-iTYIyH4gWo?si=aBVmxuIz_td4COKm", videoName: "Cardio Video 1" },
         { videoURL: "https://www.youtube.com/embed/sbnacx8leS8?si=n4qYEaK7fEeD7HTI", videoName: "Cardio Video 2" },

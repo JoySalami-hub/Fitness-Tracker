@@ -46,6 +46,7 @@ document.getElementById('submit').addEventListener('click', () => {
     if (email === hardcodedEmail && password === hardcodedPassword) {
         // Sign in with Firebase using email and password
         signIn(email, password);
+        window.location.href = '/dashboard';
     } else {
         console.error('Invalid credentials');
     }

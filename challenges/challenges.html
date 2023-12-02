@@ -3,227 +3,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans">
     <title>Weight Loss Challenges - New Version</title>
     <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
-    <style>
-        
-        body {
-            background-color: #51653f;
-            background-image: url('Workout.jpg');
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            background-size: cover;
-            font-family: 'Open Sans', sans-serif;
-        }
-
-        .container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            margin: 20px auto;
-            position: relative;
-            min-height: 100vh;
-        }
-
-        .container img {
-            width: 150px; 
-            height: 100px; 
-        }
-
-        .heading-container {
-            display: flex;
-            align-items: center;
-            position: relative;
-        }
-
-        .swiper-container {
-        width: 100%;
-        height: 100%;
-        }
-
-        .swiper-slide {
-        text-align: center;
-        font-size: 18px;
-        background: #fff;
-        }
-
-        table {
-            border-collapse: separate;
-            border-spacing: 10px; 
-            width: 100%;
-            border: 1px solid #000000; 
-            border-radius: 10px; 
-            background-color: #629460;
-        }
-
-        .heading-container::before {
-            content: "";
-            position: absolute;
-            top: 20px;
-            left: -30px;
-            width: 1350px;
-            height: 80%;
-            background-color: #c7d1be; 
-            z-index: -1; 
-            border-radius: 10px; 
-        }
-
-        h1{
-            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
-            z-index: 1;
-            color: #dde8de;
-            
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: translateX(-100%);
-            }
-            to {
-                transform: translateX(0);
-            }
-        }
-
-        .animated-heading {
-            text-transform: uppercase;
-            background-image: linear-gradient(
-                -225deg,
-                #243119 0%,
-                #626460 29%,
-                #96BE8C 67%,
-                #C9F2C7 100%
-            );
-            background-size: auto auto;
-            background-clip: border-box;
-            background-size: 200% auto;
-            color: #fff;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: textclip 3s linear infinite;
-            display: inline-block;
-            font-size: 100px;
-        }
-
-        @keyframes textclip {
-        to {
-            background-position: 200% center;
-        }
-        }
-
-        .animated-table1, .animated-table2, .animated-table3, .animated-table4, .animated-table5 {
-            animation: slideIn 1s; 
-            width: 100%;
-        }
-
-        td {
-            border: 1px solid black;
-            padding: 8px;
-            text-align: left;
-            position: relative;
-            background-color: #fffffff8;
-            vertical-align: top;
-            min-width: 80px;
-            border-radius: 10px;
-            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-        }
-        
-        th{
-            border: 1px solid black;
-            padding: 8px;
-            text-align: center;
-            position: relative;
-            background: linear-gradient(135deg, #96BE8C, #C9F2C7);
-            text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
-            vertical-align: top;
-            border-radius: 10px;
-            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-
-        }
-
-        td:hover, th:hover {
-        background-color: #f1f1f1;
-        transition: background-color 0.3s;
-}
-
-        .challenge-text {
-            display: inline-block;
-            width: 97%;
-            word-wrap: break-word; 
-        }
-
-
-        #homeButton {
-            background: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 50%;
-            position: relative;
-            width: 100px; 
-            height: 100px;
-            top: -150px;
-            right: -550px;
-            padding: 10px 20px; /* Adjust padding as needed */
-            
-        }
-
-        #homeButton img {
-            width: 70px; 
-            height: 90px;
-            position: relative;
-            top: -5px;
-            right: 5px;
-        }
-
-        #pchall{
-            background-color: #4CAF50; /* Green background color */
-            color: #fff; /* White text color */
-            border: none; /* Remove border */
-            text-align: center;
-            border-radius: 20px; /* Add rounded corners */
-            font-family: 'Open Sans', sans-serif; /* Set the desired font */
-            font-size: 16px; /* Set the font size */
-            cursor: pointer;
-            display: inline-block; /* Ensure the button is a block element /* Center the text */
-            text-decoration: none; /* Remove underline for links */
-            position: relative;
-            top: -30px;
-            right: 0px;
-            padding: 10px 20px; /* Adjust padding as needed */
-        }
-
-        #submit{
-            display: inline-block;
-            padding: 10px 20px;
-            font-size: 16px;
-            text-align: center;
-            text-decoration: none;
-            cursor: pointer;
-            outline: none;
-            border: none;
-            border-radius: 5px;
-            color: #fff;
-            background-color: #629460; /* Button background color */
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional box shadow for a subtle lift effect */
-            transition: background-color 0.3s ease;
-            top: 45px;
-        }
-
-        #submit:hover{
-            background-color: #2c3e50;
-        }
-    </style>
+    <link rel="stylesheet" href="challenges.css">
 </head>
 <body>
-
     <div class="container">
         <div class="heading-container">
             <!-- <div class="image-container">
@@ -237,70 +19,70 @@
         </div>
 
         <select id="challenge">
-            <option>Please select a challenge</option>
-            <option>Walk for 30 minutes every day for a week</option>
-            <option>Hold a plank for 30 seconds, gradually increasing by 5 seconds each day for a week</option>
-            <option>Do 50 squats daily for a week</option>
-            <option>Complete 10 push-ups daily for a week</option>
-            <option>Perform 100 jumping jacks in a single session</option>
-            <option>Do 20 alternating lunges per leg daily for a week</option>
-            <option>Hold a wall sit for 30 seconds, increasing by 5 seconds each day for a week</option>
-            <option>Complete 5 burpees daily for a week</option>
-            <option>Do 20 calf raises daily for a week</option>
-            <option>Perform 15 bicycle crunches per side daily for a week</option>
+            <option disabled selected>Please select a challenge</option>
+            <option>Easy: Walk for 30 minutes every day for a week</option>
+            <option>Easy: Hold a plank for 30 seconds, gradually increasing by 5 seconds each day for a week</option>
+            <option>Easy: Do 50 squats daily for a week</option>
+            <option>Easy: Complete 10 push-ups daily for a week</option>
+            <option>Easy: Perform 100 jumping jacks in a single session</option>
+            <option>Easy: Do 20 alternating lunges per leg daily for a week</option>
+            <option>Easy: Hold a wall sit for 30 seconds, increasing by 5 seconds each day for a week</option>
+            <option>Easy: Complete 5 burpees daily for a week</option>
+            <option>Easy: Do 20 calf raises daily for a week</option>
+            <option>Easy: Perform 15 bicycle crunches per side daily for a week</option>
             
-            <option>Run 2 miles without stopping</option>
-            <option>Do 20 push-ups and 20 sit-ups daily for a week</option>
-            <option>Hold a plank for 1 minute and side plank for 30 seconds on each side daily for a week</option>
-            <option>Jump rope for 10 minutes without tripping</option>
-            <option>Do 50 dumbbell squats with proper form</option>
-            <option>Complete 10 burpees and 20 mountain climbers daily for a week</option>
-            <option>Perform 5 pull-ups (with assistance if needed) daily for a week</option>
-            <option>Swing a kettlebell for 10 minutes</option>
-            <option>Do 20 box jumps (using a sturdy surface) in a single session</option>
-            <option>Row 2,000 meters on a rowing machine</option>
+            <option>Medium: Run 2 miles without stopping</option>
+            <option>Medium: Do 20 push-ups and 20 sit-ups daily for a week</option>
+            <option>Medium: Hold a plank for 1 minute and side plank for 30 seconds on each side daily for a week</option>
+            <option>Medium: Jump rope for 10 minutes without tripping</option>
+            <option>Medium: Do 50 dumbbell squats with proper form</option>
+            <option>Medium: Complete 10 burpees and 20 mountain climbers daily for a week</option>
+            <option>Medium: Perform 5 pull-ups (with assistance if needed) daily for a week</option>
+            <option>Medium: Swing a kettlebell for 10 minutes</option>
+            <option>Medium: Do 20 box jumps (using a sturdy surface) in a single session</option>
+            <option>Medium: Row 2,000 meters on a rowing machine</option>
 
-            <option>Run a half marathon (13.1 miles) within a month</option>
-            <option>Complete 100 push-ups in a single session</option>
-            <option>Master advanced yoga poses like headstands and arm balances</option>
-            <option>Sprint up a steep hill for 10 repetitions</option>
-            <option>Complete a challenging CrossFit workout of the day (WOD)</option>
-            <option>Perform 10 handstand push-ups</option>
-            <option>Do 50 plyometric box jumps in one session</option>
-            <option>Lift your body weight in a barbell deadlift</option>
-            <option>Train for and complete an Ironman triathlon</option>
-            <option>Conquer a challenging rock climbing route</option>
+            <option>Hard: Run a half marathon (13.1 miles) within a month</option>
+            <option>Hard: Complete 100 push-ups in a single session</option>
+            <option>Hard: Master advanced yoga poses like headstands and arm balances</option>
+            <option>Hard: Sprint up a steep hill for 10 repetitions</option>
+            <option>Hard: Complete a challenging CrossFit workout of the day (WOD)</option>
+            <option>Hard: Perform 10 handstand push-ups</option>
+            <option>Hard: Do 50 plyometric box jumps in one session</option>
+            <option>Hard: Lift your body weight in a barbell deadlift</option>
+            <option>Hard: Train for and complete an Ironman triathlon</option>
+            <option>Hard: Conquer a challenging rock climbing route</option>
             
-            <option>Complete ten Ironman triathlons in ten days</option>
-            <option>Achieve a 1000-pound total in the squat, bench press, and deadlift</option>
-            <option>Master advanced gymnastics moves like the planche or muscle-up</option>
-            <option>Cycle 100 miles in one day</option>
-            <option>Train for and complete a challenging ultra-distance triathlon</option>
-            <option>Achieve proficiency in Olympic weightlifting techniques</option>
-            <option>Master the Iron Cross on gymnastic rings</option>
-            <option>Conquer a V8 bouldering problem in rock climbing</option>
-            <option>Participate in the World's Toughest Mudder event</option>
-            <option>Achieve a high powerlifting total (squat, bench press, deadlift)</option>
+            <option>Advanced: Complete ten Ironman triathlons in ten days</option>
+            <option>Advanced: Achieve a 1000-pound total in the squat, bench press, and deadlift</option>
+            <option>Advanced: Master advanced gymnastics moves like the planche or muscle-up</option>
+            <option>Advanced: Cycle 100 miles in one day</option>
+            <option>Advanced: Train for and complete a challenging ultra-distance triathlon</option>
+            <option>Advanced: Achieve proficiency in Olympic weightlifting techniques</option>
+            <option>Advanced: Master the Iron Cross on gymnastic rings</option>
+            <option>Advanced: Conquer a V8 bouldering problem in rock climbing</option>
+            <option>Advanced: Participate in the World's Toughest Mudder event</option>
+            <option>Advanced: Achieve a high powerlifting total (squat, bench press, deadlift)</option>
 
-            <option>Master free solo climbing on advanced routes</option>
-            <option>Conquer a challenging peak, like Mount Everest</option>
-            <option>Participate in a multi-day ultra-endurance adventure race</option>
-            <option>Compete in the World's Strongest Man competition</option>
-            <option>Run a 100-mile ultramarathon in a challenging terrain</option>
-            <option>Climb Mount Everest or another challenging peak</option>
-            <option>Complete twenty Ironman triathlons in twenty days</option>
-            <option>Train like an elite athlete and follow a comprehensive CrossFit program</option>
-            <option>Run an ultra marathon (50K or more) within a year</option>
-            <option>Master the Iron Cross on gymnastic rings</option> 
+            <option>Expert: Master free solo climbing on advanced routes</option>
+            <option>Expert: Conquer a challenging peak, like Mount Everest</option>
+            <option>Expert: Participate in a multi-day ultra-endurance adventure race</option>
+            <option>Expert: Compete in the World's Strongest Man competition</option>
+            <option>Expert: Run a 100-mile ultramarathon in a challenging terrain</option>
+            <option>Expert: Climb Mount Everest or another challenging peak</option>
+            <option>Expert: Complete twenty Ironman triathlons in twenty days</option>
+            <option>Expert: Train like an elite athlete and follow a comprehensive CrossFit program</option>
+            <option>Expert: Run an ultra marathon (50K or more) within a year</option>
+            <option>Expert: Master the Iron Cross on gymnastic rings</option> 
         </select>
 
         <button id = "submit" type="submit">Submit Challenge</button>
 
-        <button id="homeButton" onclick="window.location.href='Dashboard.html';">
-            <img src="logo.png" alt="Home">
+        <button id="homeButton" onclick="window.location.href='/dashboard';">
+            <img src="../public/logo.png" alt="Home">
         </button>
 
-        <button id="pchall" onclick="window.location.href='pchallenges.html';" >Mychallenges</button>
+        <button id="pchall" onclick="window.location.href='../public/pchallenges.html';" >Mychallenges</button>
         <div class="swiper-container">
             <div class="swiper-wrapper">
                 <div class="swiper-slide animated-table1">
@@ -702,60 +484,6 @@
     </div>
 
     <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            var mySwiper = new Swiper('.swiper-container', {
-                // Optional parameters
-                direction: 'horizontal',
-                loop: false,
-
-                // If you need pagination
-                pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-                },
-
-                // Navigation arrows
-                navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-                },
-            });
-
-            document.getElementById('submit').addEventListener('click', function(event) {
-            event.preventDefault(); // Prevent page refresh
-
-            const challenge = document.getElementById('challenge').value;
-            console.log('Challenge value:', challenge);
-
-            // Send a POST request to the backend
-            fetch('/MyDBchallenges', {
-                method: 'POST',
-                headers: {
-                'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                challenge: challenge,
-                }),
-                responseType: 'json',
-            })
-            .then(response => response.json())
-            .then(data => {
-                console.log('Response from server:', data);
-
-                alert('Challenge created successfully!');
-                // Clear the form fields
-                document.getElementById('challenge').value = '';
-            })
-            .catch(error => {
-                console.error('Error creating challenge:', error);
-
-                alert('An error occurred while creating the challenge.');
-            });
-        });
-        });
-
-      </script>
+    <script src="challenges.js"></script>
 </body>
 </html>

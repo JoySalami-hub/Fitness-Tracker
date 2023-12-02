@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans">
   <link rel="stylesheet" href="Workout.css">
   <title>Fitness Videos</title>
 </head>
@@ -21,9 +22,9 @@
       <li></li>
     </ul>
   </div>
-  <a href="http://127.0.0.1:3000/cs370-group-project-Dashboard/Dashboard.html">
-  <button class="Home-button">Home</button>  
-  </a>
+  <button id="homeButton" onclick="location.href='/dashboard';">
+    <img src="../public/logo.png" alt="Home">
+  </button>
   <div id="video-container"></div>
   <div id="slide-in-bar"></div>
   <ul id="video-list"></ul>

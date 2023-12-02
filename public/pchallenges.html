@@ -6,138 +6,211 @@
     <title>My Challenges</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans">
     <style>
-        body {
-            background-color: #51653f;
-            background-image: url('Workout.jpg');
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            background-size: cover;
-            font-family: 'Open Sans', sans-serif;
-            margin: 0; /* Remove default margin */
-        }
+    body {
+        background-color: #51653f;
+        background-image: url('Workout.jpg');
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        font-family: 'Open Sans', sans-serif;
+        margin: 0; /* Remove default margin */
+    }
 
-        .container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            margin: 20px;
-            min-height: 100vh; /* Set minimum height to fill the viewport */
-        }
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin: 20px;
+        min-height: 100vh; /* Set minimum height to fill the viewport */
+    }
 
-        .heading-container {
-            display: flex;
-            align-items: center;
-            position: relative;
-            margin-bottom: 20px; /* Add margin between heading and table */
-        }
+    .heading-container {
+        display: flex;
+        align-items: center;
+        position: relative;
+        top: -100px;
+        left: -30px;
+    }
+    
 
-        .waviy {
-            position: relative;
-        }
-        .waviy span {
-            position: relative;
-            display: inline-block;
-            font-size: 120px;
-            background-color: rgb(255, 255, 255);
-            color: #000000;
-            text-transform: uppercase;
-            animation: flip 4s infinite;
-            animation-delay: calc(.2s * var(--i))
-        }
+    .heading-container::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: -30px;
+        width: 1350px;
+        height: 80%;
+        background-color: #c7d1be; 
+        z-index: -1; 
+        border-radius: 10px; 
+    }
 
-        @keyframes flip {
-            0%,80% {
-                transform: rotateY(360deg) 
-            }
-        }
+    h1{
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        z-index: 1;
+        color: #dde8de;
+        
+    }
 
-        table {
-            border-collapse: collapse;
-            width: 80%;
-            max-width: 600px; /* Limit the width of the table */
-            margin: auto; /* Center the table */
-            border: 1px solid #000;
-            border-radius: 10px;
-            background-color: #629460;
-            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
         }
+        to {
+            opacity: 1;
+        }
+    }
 
-        th, td {
-            border: 1px solid #000;
-            padding: 8px;
-            text-align: left;
-            background-color: #fffffff8;
-            vertical-align: top;
-            min-width: 80px;
-            border-radius: 10px;
-        }
 
-        th {
-            background: linear-gradient(135deg, #96BE8C, #C9F2C7);
-            text-align: center;
-        }
+    .animated-heading {
+        text-transform: uppercase;
+        background-image: linear-gradient(
+            -225deg,
+            #243119 0%,
+            #626460 29%,
+            #96BE8C 67%,
+            #C9F2C7 100%
+        );
+        background-size: auto auto;
+        background-clip: border-box;
+        background-size: 200% auto;
+        color: #fff;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: textclip 3s linear infinite;
+        display: inline-block;
+        font-size: 100px;
+    }
 
-        td:hover, th:hover {
-            background-color: #f1f1f1;
-            transition: background-color 0.3s;
-        }
+    @keyframes textclip {
+    to {
+        background-position: 200% center;
+    }
+    }
 
-        .delete-button {
-            display: none;
-            background-color: #ff5555;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            padding: 5px;
-            cursor: pointer;
-        }
+    /* .heading-container {
+        display: flex;
+        align-items: center;
+        position: relative;
+        margin-bottom: 20px; /* Add margin between heading and table 
+    }
 
-        #homeButton {
-            background: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 50%;
-            position: relative;
-            width: 100px; 
-            height: 100px;
-            top: -0px;
-            right: -550px;
-            padding: 10px 20px; /* Adjust padding as needed */
-            
-        }
+    .waviy {
+        position: relative;
+    }
+    .waviy span {
+        position: relative;
+        display: inline-block;
+        font-size: 120px;
+        background-color: rgb(255, 255, 255);
+        color: #000000;
+        text-transform: uppercase;
+        animation: flip 4s infinite;
+        animation-delay: calc(.2s * var(--i))
+    }
 
-        #homeButton img {
-            width: 70px; 
-            height: 90px;
-            position: relative;
-            top: -5px;
-            right: 5px;
+    @keyframes flip {
+        0%,80% {
+            transform: rotateY(360deg) 
         }
+    }*/
+
+    table {
+        border-collapse: collapse;
+        max-width: 600px; /* Limit the width of the table */
+        margin: auto; /* Center the table */
+        border: 1px solid #000;
+        border-radius: 10px;
+        background-color: #629460;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    th, td {
+        border: 1px solid #000;
+        padding: 8px;
+        text-align: left;
+        background-color: #fffffff8;
+        vertical-align: top;
+        min-width: 80px;
+        border-radius: 10px;
+    }
+
+    th {
+        background: linear-gradient(135deg, #96BE8C, #C9F2C7);
+        text-align: center;
+    }
+
+    td:hover, th:hover {
+        background-color: #f1f1f1;
+        transition: background-color 0.3s;
+    }
+
+    .delete-button {
+        display: none;
+        background-color: #ff5555;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 5px;
+        cursor: pointer;
+    }
+
+    #homeButton {
+        background: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 50%;
+        position: relative;
+        width: 100px; 
+        height: 100px;
+        top: 100px;
+        right: -750px;
+        padding: 10px 20px; /* Adjust padding as needed */
+        
+    }
+    
+
+    #homeButton img {
+        width: 70px; 
+        height: 90px;
+        position: relative;
+        top: -5px;
+        right: 5px;
+    }
+
+    #backbutton {
+        background-color: #4CAF50; /* Green background color */
+        color: #fff; /* White text color */
+        border: none; /* Remove border */
+        text-align: center;
+        border-radius: 20px; /* Add rounded corners */
+        font-family: 'Open Sans', sans-serif; /* Set the desired font */
+        font-size: 16px; /* Set the font size */
+        cursor: pointer;
+        display: inline-block; /* Ensure the button is a block element /* Center the text */
+        text-decoration: none; /* Remove underline for links */
+        position: relative;
+        top: 30px;
+        right: 800px;
+        padding: 10px 20px; /* Adjust padding as needed */
+    }
+
 
     </style>
 </head>
 <body>
     <div class="container">
-        <button id="homeButton" onclick="location.href='home.html';">
+        <button id="homeButton" onclick="location.href='/dashboard';">
             <img src="logo.png" alt="Home">
         </button>
+
+        <button id="backbutton" onclick="window.location.href='/challenges';">Back</button>
+
         <div class="heading-container">
-            <div class="waviy">
-                <span style="--i:1">M</span>
-                <span style="--i:2">y</span>
-                <span style="--i:3"></span>
-                <span style="--i:4">C</span>
-                <span style="--i:5">h</span>
-                <span style="--i:6">a</span>
-                <span style="--i:7">l</span>
-                <span style="--i:8">l</span>
-                <span style="--i:9">e</span>
-                <span style="--i:10">n</span>
-                <span style="--i:11">g</span>
-                <span style="--i:12">e</span>
-                <span style="--i:13">s</span>
-               </div>
+            <div class="text-box"></div>
+            <h1 class="animated-heading">Weight Loss Challenges</h1>
         </div>
         <table>
             <thead>
