@@ -1,6 +1,36 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
 
 body {
-  background-color: lightskyblue;
+    overflow-y: scroll; /* Enable vertical scrolling on body */
+}
+
+
+@keyframes scrollBg {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-150px);
+  }
+}
+.scroll-container {
+    position: relative;
+    z-index: 1;
+}
+
+.scroll-bg {
+  height: 100vh; /* Full viewport height */
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-image: url('https://andreivictor.ro/codepen/scroll-bg-animation-pinterest/bg_pasta_grid-3f880df3.jpg');
+  background-size: cover;
+  animation: scrollBg 20s linear infinite; /* Infinite loop for continuous scrolling */
+  z-index: -2;
 }
 
 table {
@@ -29,7 +59,7 @@ tr:nth-child(even) {
 }
 
 .speech-bubble {
-    background-color: yellow; 
+    background-color: #EC9F05; 
     padding: 10px;
     margin-top: 100px;
     border-radius: 10px;
@@ -42,7 +72,7 @@ tr:nth-child(even) {
     color: black;
 }
 .speech-bubble1 {
-    background-color: yellow; 
+    background-color: #EC9F05; 
     padding: 10px;
     margin-top: 100px;
     border-radius: 10px;
@@ -55,7 +85,7 @@ tr:nth-child(even) {
     color: black;
 }
 .speech-bubble-Breakfast {
-    background-color: yellow; 
+    background-color: #EC9F05; 
     margin-top: 0px;
     border-radius: 10px;
     text-align: center;
@@ -67,7 +97,7 @@ tr:nth-child(even) {
     color: black;
 }
 .speech-bubble-Lunch {
-    background-color: yellow; 
+    background-color: #EC9F05; 
     padding: 10px;
     margin-top: 100px;
     border-radius: 10px;

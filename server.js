@@ -29,6 +29,7 @@ app.use('/challenges', express.static(path.join(__dirname, 'challenges')));
 app.use('/dashboard', express.static(path.join(__dirname, 'dashboard')));
 app.use('/mealplans', express.static(path.join(__dirname, 'mealplans')));
 app.use('/login', express.static(path.join(__dirname, 'login')));
+app.use('/stats', express.static(path.join(__dirname, 'stats')));
 app.use('/workouts', express.static(path.join(__dirname, 'workouts')));
 
  
@@ -46,7 +47,9 @@ app.get('/challenges', (req, res) => {
   res.sendFile(path.join(__dirname, 'challenges', 'challenges.html'));
 });
 
-
+app.get('/stats', (req, res) => {
+  res.sendFile(path.join(__dirname, 'stats', 'stats.html'));
+});
 
 app.get('/dashboard', (req, res) => {
   res.sendFile(path.join(__dirname, 'dashboard', 'Dashboard.html'));

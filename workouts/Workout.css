@@ -130,9 +130,9 @@ body {
 
   #video-container {
     width: 70%;
-    height: 500px;
+    height: 600px;
     margin: auto;
-    padding-top: 10.25%;
+    padding-top: 1.25%;
     position: relative;
     background-color: transparent; /* transperaent background for video container */
   }

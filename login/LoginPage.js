@@ -49,5 +49,6 @@ document.getElementById('submit').addEventListener('click', () => {
         window.location.href = '/dashboard';
     } else {
         console.error('Invalid credentials');
+        alert('Invalid credentials');
     }
 });
