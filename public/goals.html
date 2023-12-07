@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewpoint" content="width=device-width, initial-scale=1">
+    <title>Goals</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            height: 100%;
+            box-sizing: border-box;
+            background-image: url("goals3.jpg");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        #goal-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+
+        form {
+            width: 75%;
+            margin: 10px auto;
+        }
+
+        input {
+            width: 50%;
+        }
+
+        h1 {
+            font-size: 80px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #ffff;
+        }
+
+        h2 {
+            font-size: 30px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #ffff;
+        }
+
+        #save-btn {
+            padding: 15px 15px;
+            font-size: 15px;
+            text-align: center;
+            cursor: pointer;
+            outline: none;
+            color: #aceca1;
+            background-color: #243119;
+            border: none;
+            border-radius: 10px;
+        }
+        #new-goal-form-input {
+            width: 160px;
+        }
+
+        input[type=text] {
+            width: 50%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        input[type=number] {
+            width: 50%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg"></div>
+    <div id="goal-container">
+        <header>
+            <h1>GOALS</h1>
+            <form id="new-goal-form">
+                <input type="text" id="new-goal-form-input" placeholder="What is your Goal?" />
+            </form>
+        </header>
+        <h2>Set Your Goals</h2>
+        <form id="steps">
+            <input type="number" id="steps-input" placeholder="Step Target" />
+        </form>
+        <form id="weight">
+            <input type="number" id="weight-input" placeholder="Weight Target (kg)" />
+        </form>
+        <form id="distance">
+            <input type="number" id="distance-input" placeholder="Distance Target (km)" />
+        </form>
+        <form id="heart-rate">
+            <input type="number" id="heart-rate-input" placeholder="Heart Rate Target (bpm)" />
+        </form>
+        <form id="calorie-intake">
+            <input type="number" id="calorie-intake-input" placeholder="Calories Target (kcals)" />
+        </form>
+        <form id="sleep">
+            <input type="number" id="sleep-input" placeholder="Sleep Target (hrs)" />
+        </form>
+        <form id="exercise">
+            <input type="text" id="exercise-input" placeholder="Exercise(s) TO DO?" />
+        </form>
+        <form id="workout">
+            <input type="number" id="workout-input" placeholder="How many times per week:" />
+        </form>
+        <button id = "save-btn" type="submit">SAVE</button>
+    </div>
+</body>
+
+<script>
+    document.getElementById('save-btn').addEventListener('click', function(event){
+        event.preventDefault();     //Prevent page refresh
+
+        //Get values from user input fields:
+        const newGoal = document.getElementById('new-goal-input').value;
+
+        //Get other values from other input fields:
+        const steps = document.getElementById('steps-input').value;
+        const weight = document.getElementById('weight-input').value;
+        const distance = document.getElementById('distance-input').value;
+        const heartRate = document.getElementById('heart-rate-input').value;
+        const calorieIntake = document.getElementById('calorie-intake-input').value;
+        const sleep = document.getElementById('sleep-input').value;
+        const exercise = document.getElementById('exercise-input').value;
+        const workout = document.getElementById('workout-input').value;
+
+        //Create a data object to send to the server:
+        const data = {
+            newGoal: newGoal,
+            steps: steps,
+            weight: weight,
+            distance: distance,
+            heartRate : heartRate,
+            calorieIntake: calorieIntake,
+            sleep: sleep,
+            exercise: exercise,
+            workout: workout,
+        };
+
+        //Backend API endpoint to save goals:
+        //const apiURL = 'progresspulse.com/api/goals';   //replace with the linkof the api to goals
+
+        //POST request to the backend API:
+        fetch('/MyDBgoals', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data),
+        })
+        //Successful save
+        .then(response => response.json())
+        .then(result => {
+            console.log('Data saved successfully:', result);
+            alert('Goal saved successfully!!!');
+            //Redirect to Dashboard if saved successfully:
+            //window.location.href = "progresspulse.com/api/dashboard";   //replace with the link to dashboard
+
+            //Display listed goals:
+            fetchUpdatedGoals();
+        })
+        //error occuring on server side
+        .catch(error => {
+            console.error('Error saving your goal:', error);
+            alert('An error occured while saving your goal');
+        });
+    });
+
+    // Function to fetch input goals and display
+function fetchUpdatedGoals() {
+  fetch('MyDBgoals')
+    .then(response => response.json())
+    .then(goals => {
+      // Clear the existing goal container
+      const goalContainer = document.getElementById('goal-container');
+      goalContainer.innerHTML = '';
+
+      // Display goals
+      goals.forEach(goal => {
+        const goalDiv = document.createElement('div');
+        goalDiv.innerHTML = `<p>${goal.newGoal}</p>
+        <p>Steps: ${goal.steps} steps per day</p>
+        <p>Weight: ${goal.weight} kg</p>
+        <p>Distance: ${goal.distance} km per day</p>
+        <p>Heart Rate: ${goal.heartRate} bpm per day</p>
+        <p>Calorie Intake: ${goal.calorieIntake} kcals per day</p>
+        <p>Sleep: ${goal.sleep} hrs per day</p>
+        <p>Exercise: ${goal.exercise}</p>
+        <p>Workout: ${goal.workout} times per week</p>
+        <hr>`;
+        goalContainer.appendChild(goalDiv);
+      });
+    })
+    .catch(error => {
+      console.error('Error fetching updated goals:', error);
+    });
+}
+
+// Call fetchUpdatedGoals when the page loads to display inputted goals
+window.onload = fetchUpdatedGoals;
+</script>
+
+</html>
