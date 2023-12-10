@@ -156,14 +156,15 @@ transition: background-color 0.3s;
 
 #homeButton {
     background: white;
+    display: inline-block;
     border: none;
     cursor: pointer;
     border-radius: 50%;
     position: relative;
     width: 100px; 
     height: 100px;
-    top: -250px;
-    right: -750px;
+    top: -59px;
+    right: 600px;
     padding: 10px 20px; /* Adjust padding as needed */
     
 }

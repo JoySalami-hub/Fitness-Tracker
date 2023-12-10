@@ -2,7 +2,8 @@ const express = require('express')
 const mongoose = require('mongoose')
 const cors = require('cors');
 const path = require('path');
-const Challenge = require('./models/challengeModel') 
+const Challenge = require('./models/challengeModel')
+const Goal = require('./models/goalsModel') 
 const app = express() 
 
 function logRequest(req, res, next)
@@ -31,6 +32,8 @@ app.use('/mealplans', express.static(path.join(__dirname, 'mealplans')));
 app.use('/login', express.static(path.join(__dirname, 'login')));
 app.use('/stats', express.static(path.join(__dirname, 'stats')));
 app.use('/workouts', express.static(path.join(__dirname, 'workouts')));
+app.use('/goals', express.static(path.join(__dirname, 'goals')));
+app.use('/profile', express.static(path.join(__dirname, 'profile')));
 
  
 // app.get('/', (req, res) => {
@@ -63,8 +66,16 @@ app.get('/workouts', (req, res) => {
   res.sendFile(path.join(__dirname, 'workouts', 'Workout.html'));
 });
 
+app.get('/goals', (req, res) => {
+  res.sendFile(path.join(__dirname, 'goals', 'goals.html'));
+});
+
 app.get('/login', (req, res) => {
   res.sendFile(path.join(__dirname, 'login', 'LoginPage.html'));
+});
+
+app.get('/profile', (req, res) => {
+  res.sendFile(path.join(__dirname, 'profile', 'profile.html'));
 });
 
 app.get('/MyDBchallenges', async(req,res) => {
@@ -104,6 +115,56 @@ app.delete('/MyDBchallenges/:id', async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 });
+
+
+
+// Saving a new goal to the database
+app.post('/MyDBgoals', async (req, res) => {
+  try {
+    // Creating a new goal instance from the request body
+    const goal = new Goal(req.body);
+    // Saving the new goal to the database
+    await goal.save();
+    res.status(200).json(goal); // Sending the saved goal as a JSON response
+  } catch (error) {
+    console.error('Error creating goal:', error);
+    res.status(500).json({ message: 'Internal Server Error' });
+  }
+});
+
+// Retrieving goals from the database  SHOULD CREATE A DATABASE!!!
+app.get('/MyDBgoals', async (req, res) => {
+try {
+  // Fetching all goals from the database
+  const goals = await Goal.find({});
+  res.status(200).json(goals); // Sending the goals as a JSON response
+} catch (error) {
+  console.log('Error fetching goals:', error.message);
+  res.status(500).json({ message: 'Internal Server Error' });
+}
+});
+
+// Update a goal in the database
+app.put('/MyDBgoals/:id', async (req, res) => {
+  try {
+    const goalId = req.params.id;
+    const updatedGoalData = req.body;
+
+    // Find the goal by ID and update its data
+    const updatedGoal = await Goal.findByIdAndUpdate(goalId, updatedGoalData, { new: true });
+
+    if (!updatedGoal) {
+      // If goal with the specified ID is not found
+      return res.status(404).json({ message: 'Goal not found' });
+    }
+
+    res.status(200).json(updatedGoal); // Sending the updated goal as a JSON response
+  } catch (error) {
+    console.error('Error updating goal:', error);
+    res.status(500).json({ message: 'Internal Server Error' });
+  }
+});
+
   
 mongoose.connect('mongodb+srv://JoySalami:21343606@webprocessingassignment.r0c4oos.mongodb.net/CS353Project?retryWrites=true&w=majority') 
 .then(() => { 
