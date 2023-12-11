@@ -34,6 +34,7 @@ app.use('/stats', express.static(path.join(__dirname, 'stats')));
 app.use('/workouts', express.static(path.join(__dirname, 'workouts')));
 app.use('/goals', express.static(path.join(__dirname, 'goals')));
 app.use('/profile', express.static(path.join(__dirname, 'profile')));
+app.use('/sleep', express.static(path.join(__dirname, 'sleep')));
 
  
 // app.get('/', (req, res) => {
@@ -76,6 +77,10 @@ app.get('/login', (req, res) => {
 
 app.get('/profile', (req, res) => {
   res.sendFile(path.join(__dirname, 'profile', 'profile.html'));
+});
+
+app.get('/sleep', (req, res) => {
+  res.sendFile(path.join(__dirname, 'sleep', 'sleep.html'));
 });
 
 app.get('/MyDBchallenges', async(req,res) => {
