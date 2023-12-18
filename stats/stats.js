@@ -1,35 +1,32 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Replace this with your actual Fitbit API JSON data
-    var fitbitData = {
-        "floors": 15,
-        "ActiveMinutes": 3,
-        "BloodOxygen": 98,
-        "RestingHeartRate": 65,
-        "HeartRateVariability": 5,
-        "BreathingRate": 14
-    };
+    
+    // Fetch data from Fitbit API
+    fetch('https://api.fitbit.com/1/user/-/profile.json')
+        .then(response => response.json())
+        .then(data => {
+            // Display floors data
+            var floorsContainer = document.getElementById('fbox1');
+            floorsContainer.textContent = data.floors;
 
-    //  floors data
-    var floorsCont = document.getElementById('fbox1');
-    floorsCont.textContent = fitbitData.floors;
+            // Display active minutes data
+            var activeMinutesContainer = document.getElementById('abox1');
+            activeMinutesContainer.textContent = data.ActiveMinutes;
 
-    //  active minutes data
-    var activeMinutesCont = document.getElementById('abox1');
-    activeMinutesCont.textContent = fitbitData.ActiveMinutes;
+            // Display blood oxygen data
+            var bloodOxygenContainer = document.getElementById('bobox1');
+            bloodOxygenContainer.textContent = data.BloodOxygen;
 
-    //  blood oxygen data
-    var bloodOxygenCont = document.getElementById('bobox1');
-    bloodOxygenCont.textContent = fitbitData.BloodOxygen;
+            // Display resting heart rate data
+            var restingHeartRateContainer = document.getElementById('rbox1');
+            restingHeartRateContainer.textContent = data.RestingHeartRate;
 
-    //  resting heart rate data
-    var restingHeartRateCont = document.getElementById('rbox1');
-    restingHeartRateCont.textContent = fitbitData.RestingHeartRate;
+            // Display heart rate variability data
+            var heartRateVariabilityContainer = document.getElementById('hbox1');
+            heartRateVariabilityContainer.textContent = data.HeartRateVariability;
 
-    //  heart rate variability data
-    var heartRateVariabilityCont = document.getElementById('hbox1');
-    heartRateVariabilityCont.textContent = fitbitData.HeartRateVariability;
-
-    // breathing rate data
-    var breathingRateCont = document.getElementById('brbox1');
-    breathingRateCont.textContent = fitbitData.BreathingRate;
+            // Display breathing rate data
+            var breathingRateContainer = document.getElementById('brbox1');
+            breathingRateContainer.textContent = data.BreathingRate;
+        })
+        .catch(error => console.error('Error fetching Fitbit data:', error));
 });
