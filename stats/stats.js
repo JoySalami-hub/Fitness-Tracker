@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     // Replace this with your actual Fitbit API JSON data
     var fitbitData = {
-        "floors": 12,
+        "floors": 15,
         "ActiveMinutes": 3,
         "BloodOxygen": 98,
         "RestingHeartRate": 65,
