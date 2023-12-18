@@ -263,7 +263,7 @@ html, body {
     left: 760px;
 }
 
-.Steps-box{
+#Steps-box{
     width: 80px;
     height: 30px;
     background-color: white;
@@ -281,7 +281,7 @@ html, body {
     left: 478px;
 }
 
-.Heart-rate-box{
+#Heart-rate-box{
     width: 80px;
     height: 30px;
     background-color: white;
@@ -299,7 +299,7 @@ html, body {
     left: 920px;
 }
 
-.Calories-box{
+#Calories-box{
     width: 80px;
     height: 30px;
     background-color: white;
@@ -317,7 +317,7 @@ html, body {
     left: 800px;
 }
 
-.Distance-box{
+#Distance-box{
     width: 80px;
     height: 30px;
     background-color: white;
