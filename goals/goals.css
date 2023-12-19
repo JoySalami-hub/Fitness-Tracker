@@ -92,8 +92,8 @@ input[type=number] {
     position: relative;
     width: 100px; 
     height: 100px;
-    top: 50px;
-    right: 800px;
+    top: 10px;
+    right: 620px;
     padding: 10px 20px; /* Adjust padding as needed */
     
 }

@@ -35,5 +35,4 @@ document.addEventListener('DOMContentLoaded', function() {
         heartRateContainer.textContent = latestHeartRate;
     })
     .catch(error => console.error('Error fetching Fitbit data:', error));
-
 });

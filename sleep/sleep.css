@@ -92,9 +92,9 @@ body {
     border-radius: 50%;
     position: relative;
     width: 100px; 
-    height: 150px;
-    top: 120px;
-    right:  -130px;
+    height: 100px;
+    top: 130px;
+    right:  500px;
     padding: 10px 20px; /* Adjust padding as needed */ 
 }
 
