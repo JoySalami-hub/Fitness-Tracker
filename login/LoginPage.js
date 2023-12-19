@@ -24,7 +24,7 @@ const signIn = (email, password) => {
             const user = userCredential.user;
             console.log('User signed in:', user);
             // Redirect or perform other actions here
-            window.location.href = '/dashboard';
+            window.location.href = '/profile';
         })
         .catch((error) => {
             // Handle errors

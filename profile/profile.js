@@ -15,6 +15,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     document.getElementById('gender').value = latestprofile.gender;
                     document.getElementById('height').value = latestprofile.height;
                     document.getElementById('weight').value = latestprofile.weight;
+                } else {
+                    // Alert the user when there is no profile information
+                    alert('No user information found.');
                 }
             })
             .catch(error => {
@@ -22,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
     }
 
-    // Call fetchUpdatedprofile when the page loads to display inputted profiles
+    // Call fetchUpdatedProfile when the page loads to display inputted profiles
     fetchUpdatedProfile();
 
     document.getElementById('save-btn').addEventListener('click', function (event) {
@@ -36,17 +39,21 @@ document.addEventListener('DOMContentLoaded', function () {
         const height = document.getElementById('height').value;
         const weight = document.getElementById('weight').value;
 
+        // Check if there is user information
+        if (!user || !email || !age || !gender || !height || !weight) {
+            alert('Please provide complete user information before saving.');
+            return;
+        }
+
         // Create a data object to send to the server:
         const data = {
             user: user,
             email: email,
             age: age,
-            gender:gender,
+            gender: gender,
             height: height,
             weight: weight,
         };
-
-        
 
         // POST request to the backend API:
         fetch('/MyDBprofile', {
@@ -64,6 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // Display profile:
                 fetchUpdatedProfile();
+                window.location.href = '/dashboard';
             })
             // Error occurring on server side
             .catch(error => {
