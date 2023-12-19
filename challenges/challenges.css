@@ -53,12 +53,13 @@ table {
     position: absolute;
     top: 20px;
     left: -30px;
-    width: 1350px;
+    width: 1400px;
     height: 80%;
     background-color: #c7d1be; 
     z-index: -1; 
     border-radius: 10px; 
 }
+
 
 h1{
     text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);

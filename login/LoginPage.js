@@ -1,8 +1,7 @@
-// Import the functions you need from the SDKs you need
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.6.0/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.6.0/firebase-auth.js';
+
 // Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyAgpdTMFEUBRGi05GzhKGDWT96Ll3GV6Oc",
   authDomain: "projectpulse-3ffca.firebaseapp.com",
@@ -25,30 +24,27 @@ const signIn = (email, password) => {
             const user = userCredential.user;
             console.log('User signed in:', user);
             // Redirect or perform other actions here
+            window.location.href = '/dashboard';
         })
         .catch((error) => {
             // Handle errors
             const errorCode = error.code;
             const errorMessage = error.message;
             console.error('Authentication error:', errorMessage);
+            alert('Invalid credentials. Please try again.');
         });
 };
 
-document.getElementById('submit').addEventListener('click', () => {
+document.getElementById('submit').addEventListener('click', async () => {
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
 
-    // Hardcoded credentials (replace with your own)
-    const hardcodedEmail = 'jefersonsmithers@maynooth.com';
-    const hardcodedPassword = 'cs353group11';
-
-    // Check if the entered credentials match the hardcoded ones
-    if (email === hardcodedEmail && password === hardcodedPassword) {
-        // Sign in with Firebase using email and password
-        signIn(email, password);
-        window.location.href = '/dashboard';
-    } else {
-        console.error('Invalid credentials');
-        alert('Invalid credentials');
+    try {
+        // Attempt to sign in with Firebase using entered email and password
+        await signIn(email, password);
+    } catch (error) {
+        // Handle errors from signIn function (Firebase authentication)
+        console.error('Authentication error:', error.message);
+        alert('Invalid credentials. Please try again.');
     }
 });

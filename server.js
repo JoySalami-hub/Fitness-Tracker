@@ -4,7 +4,7 @@ const cors = require('cors');
 const path = require('path');
 const Challenge = require('./models/challengeModel')
 const Goal = require('./models/goalsModel') 
-const app = express() 
+const app = express()
 
 function logRequest(req, res, next)
 {
@@ -30,6 +30,7 @@ app.use('/challenges', express.static(path.join(__dirname, 'challenges')));
 app.use('/dashboard', express.static(path.join(__dirname, 'dashboard')));
 app.use('/mealplans', express.static(path.join(__dirname, 'mealplans')));
 app.use('/login', express.static(path.join(__dirname, 'login')));
+app.use('/signup', express.static(path.join(__dirname, 'signup')));
 app.use('/stats', express.static(path.join(__dirname, 'stats')));
 app.use('/workouts', express.static(path.join(__dirname, 'workouts')));
 app.use('/goals', express.static(path.join(__dirname, 'goals')));
@@ -37,10 +38,6 @@ app.use('/profile', express.static(path.join(__dirname, 'profile')));
 app.use('/sleep', express.static(path.join(__dirname, 'sleep')));
 
  
-// app.get('/', (req, res) => {
-//   const fullPath = path.join(__dirname, 'challenges.html');
-//   res.sendFile(fullPath);
-// });
 
 app.get('/', (req, res) => {
   const fullPath = path.join(__dirname, 'pchallenges.html');
@@ -73,6 +70,10 @@ app.get('/goals', (req, res) => {
 
 app.get('/login', (req, res) => {
   res.sendFile(path.join(__dirname, 'login', 'LoginPage.html'));
+});
+
+app.get('/signup', (req, res) => {
+  res.sendFile(path.join(__dirname, 'signup', 'Signup.html'));
 });
 
 app.get('/profile', (req, res) => {
@@ -168,6 +169,38 @@ app.put('/MyDBgoals/:id', async (req, res) => {
     console.error('Error updating goal:', error);
     res.status(500).json({ message: 'Internal Server Error' });
   }
+});
+
+
+
+
+app.post('/create', async (req, res) => {
+	try {console.log("Create called");
+
+		createUserWithEmailAndPassword(auth, req.body.email, req.body.password)
+		.then(function(){
+	
+			const id = req.body.email;
+			const userJson = {
+			email: req.body.email,
+		}
+		//adding users to the 'users' collection - this is where all of the users personal data will be saved
+		database.collection('users').doc(id).set(userJson);
+		//adding the same user (email- will try to use this as the main identifier, as duplicate emails are not allowed in the system) to 
+		//the 'matches' collection - here the users matches will be stored.
+		database.collection('matches').doc(id).set(userJson);
+		var user = getAuth().currentUser.email;
+		console.log(user);
+		})
+		res.sendStatus(200);
+		console.log("User successfully added to database");
+
+		//need to deal with users reregistering with the same email address
+
+	} catch(error) {
+		console.error("Error adding user to database ", error);
+		res.sendStatus(500);
+	}
 });
 
   

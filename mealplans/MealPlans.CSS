@@ -146,7 +146,7 @@ tr:nth-child(even) {
     position: absolute;
     top: 24px;
     left: 250px;
-    width: 1350px;
+    width: 990px;
     height: 80%;
     background-color: #c7d1be; 
     z-index: -1; 
