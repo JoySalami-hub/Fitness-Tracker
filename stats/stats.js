@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Fetch floors, active minutes from Fitbit API
     fetch('https://api.fitbit.com/1/user/-/activities/date/' + date +'.json', {
         headers: {
-            'Authorization': 'Bearer ' + accessToken, // Replace YOUR_ACCESS_TOKEN with your actual access token
+            'Authorization': 'Bearer ' + accessToken, 
         },
     })
         .then(response => response.json())

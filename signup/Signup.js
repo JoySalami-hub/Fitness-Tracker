@@ -57,8 +57,7 @@ const signUp = async (email, password, accessToken) => {
         if (errorCode === 'auth/invalid-email') {
             alert('Invalid email format. Please enter a valid email address.');
         } else {
-            // You can add more specific error handling here if needed
-            //alert('Registration error: ' + errorMessage);
+            alert('Registration error: ' + errorMessage);
         }
     }
 };

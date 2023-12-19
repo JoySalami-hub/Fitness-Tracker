@@ -4,6 +4,7 @@ const cors = require('cors');
 const path = require('path');
 const Challenge = require('./models/challengeModel')
 const Goal = require('./models/goalsModel') 
+const Profile = require('./models/profileModel') 
 const app = express()
 
 function logRequest(req, res, next)
@@ -171,7 +172,51 @@ app.put('/MyDBgoals/:id', async (req, res) => {
   }
 });
 
+app.post('/MyDBprofile', async (req, res) => {
+  try {
+    // Creating a new profile instance from the request body
+    const profile = new Profile(req.body);
+    // Saving the new profile to the database
+    await profile.save();
+    res.status(200).json(profile); // Sending the saved profile as a JSON response
+  } catch (error) {
+    console.error('Error creating profile:', error);
+    res.status(500).json({ message: 'Internal Server Error' });
+  }
+});
 
+// Retrieving profile from the database  SHOULD CREATE A DATABASE!!!
+app.get('/MyDBprofile', async (req, res) => {
+try {
+  // Fetching all profile from the database
+  const profile = await Profile.find({});
+  res.status(200).json(profile); // Sending the profile as a JSON response
+} catch (error) {
+  console.log('Error fetching profile:', error.message);
+  res.status(500).json({ message: 'Internal Server Error' });
+}
+});
+
+// Update a profile in the database
+app.put('/MyDBprofile/:id', async (req, res) => {
+  try {
+    const profileId = req.params.id;
+    const updatedProfileData = req.body;
+
+    // Find the profile by ID and update its data
+    const updatedProfile = await Profile.findByIdAndUpdate(profileId, updatedProfileData, { new: true });
+
+    if (!updatedProfile) {
+      // If profile with the specified ID is not found
+      return res.status(404).json({ message: 'Profile not found' });
+    }
+
+    res.status(200).json(updatedProfile); // Sending the updated profile as a JSON response
+  } catch (error) {
+    console.error('Error updating profile:', error);
+    res.status(500).json({ message: 'Internal Server Error' });
+  }
+});
 
 
 app.post('/create', async (req, res) => {
