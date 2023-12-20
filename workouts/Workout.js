@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
       slideInBar.style.right = slideInBar.style.right === "0%" ? "-30%" : "0%";
     }
 
-    // Populate workout options (replace with your own data)
+    // Populate workout options 
     function populateWorkouts() {
       const workoutOptions = ["Warm-Up/Cooldown", "Cardio", "Strength", "Yoga", "HIIT", "Pilates", "Streching", "Kickboxing", "Kettlebell"];
 
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Initialize
     populateWorkouts();
 
-    // Toggle slide-in bar on button click (you can replace this with your own trigger)
+    // To toggle slide-in bar on button click 
     const toggleButton = document.createElement("button");
     toggleButton.textContent = "Toggle Workouts";
     toggleButton.id = "toggleButton";

@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         fetch('https://api.fitbit.com/1/user/-/br/date/'+date+'/all.json', {
         headers: {
-            'Authorization': 'Bearer ' + accessToken, // Replace YOUR_ACCESS_TOKEN with your actual access token
+            'Authorization': 'Bearer ' + accessToken, 
         },
         })
 
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         fetch('https://api.fitbit.com/1/user/-/hrv/date/'+date+'.json', {
         headers: {
-            'Authorization': 'Bearer ' + accessToken, // Replace YOUR_ACCESS_TOKEN with your actual access token
+            'Authorization': 'Bearer ' + accessToken, 
         },
         })
 
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         fetch('https://api.fitbit.com/1/user/-/spo2/date/'+date+'.json', {
         headers: {
-            'Authorization': 'Bearer ' + accessToken, // Replace YOUR_ACCESS_TOKEN with your actual access token
+            'Authorization': 'Bearer ' + accessToken, 
         },
         })
 

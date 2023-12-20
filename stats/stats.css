@@ -80,7 +80,7 @@ body {
     position: relative;
 }
 
-/* Add the following CSS rule */
+
 body {
     max-width: 100%;
 }
@@ -95,7 +95,7 @@ body {
     height: 100px;
     top: 160px;
     right: 560px;
-    padding: 10px 20px; /* Adjust padding as needed */ 
+    padding: 10px 20px; 
 }
 
 #homeButton img {

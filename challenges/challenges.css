@@ -166,7 +166,7 @@ transition: background-color 0.3s;
     height: 100px;
     top: -59px;
     right: 600px;
-    padding: 10px 20px; /* Adjust padding as needed */
+    padding: 10px 20px; 
     
 }
 
@@ -180,20 +180,20 @@ transition: background-color 0.3s;
 
 
 #pchall{
-    background-color: #4CAF50; /* Green background color */
-    color: #fff; /* White text color */
+    background-color: #4CAF50; 
+    color: #fff; 
     border: none; /* Remove border */
     text-align: center;
     border-radius: 20px; /* Add rounded corners */
-    font-family: 'Open Sans', sans-serif; /* Set the desired font */
-    font-size: 16px; /* Set the font size */
+    font-family: 'Open Sans', sans-serif; 
+    font-size: 16px; 
     cursor: pointer;
-    display: inline-block; /* Ensure the button is a block element /* Center the text */
-    text-decoration: none; /* Remove underline for links */
+    display: inline-block; 
+    text-decoration: none; 
     position: relative;
     top: -30px;
     right: 0px;
-    padding: 10px 20px; /* Adjust padding as needed */
+    padding: 10px 20px; 
 }
 
 #submit{
@@ -207,8 +207,8 @@ transition: background-color 0.3s;
     border: none;
     border-radius: 5px;
     color: #fff;
-    background-color: #629460; /* Button background color */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional box shadow for a subtle lift effect */
+    background-color: #629460; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
     transition: background-color 0.3s ease;
     top: 45px;
 }

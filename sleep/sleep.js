@@ -5,7 +5,7 @@ var date = new Date().toJSON().slice(0,10);
 
 fetch('https://api.fitbit.com/1.2/user/-/sleep/date/'+date+'.json', {
         headers: {
-            'Authorization': 'Bearer ' + accessToken, // Replace YOUR_ACCESS_TOKEN with your actual access token
+            'Authorization': 'Bearer ' + accessToken, 
         },
     })
         .then(response => response.json())

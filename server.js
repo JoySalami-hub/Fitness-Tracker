@@ -20,7 +20,7 @@ app.use(logRequest);
 app.use(
   cors({
     origin: ['http://127.0.0.1:3000/practice.html', 'http://localhost:3000/MyDBchallenges'],
-    methods: ['GET', 'POST'], // Specify the HTTP methods you want to allow
+    methods: ['GET', 'POST'],
   })
 );
 
@@ -39,7 +39,7 @@ app.use('/profile', express.static(path.join(__dirname, 'profile')));
 app.use('/sleep', express.static(path.join(__dirname, 'sleep')));
 
  
-
+//redirect to all folders
 app.get('/', (req, res) => {
   const fullPath = path.join(__dirname, 'pchallenges.html');
   res.sendFile(fullPath);
