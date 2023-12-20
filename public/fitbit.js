@@ -1,7 +1,6 @@
 console.log("test");
 const access_token = "";
 
-const { exec } = require('node:child_process');
 
 var date = new Date().toJSON().slice(0,10);
 

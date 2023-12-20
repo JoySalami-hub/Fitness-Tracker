@@ -38,8 +38,11 @@ const signUp = async (email, password, accessToken) => {
         const user = userCredential.user;
         console.log('User signed up:', user);
 
+        console.log('User UID:', user.uid);
+
         // Save access token to Firestore
         await addDoc(collection(db, 'users'), {
+            uid: user.uid,
             email: email,
             password: password,
             accessToken: accessToken,
@@ -96,3 +99,5 @@ function validateEmail(email) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
 }
+
+export { auth, db };
