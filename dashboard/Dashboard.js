@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     fetch('https://api.fitbit.com/1/user/-/activities/date/' + date +'.json', {
         headers: {
-            'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIyM1JKUzkiLCJzdWIiOiI4WU42QkgiLCJpc3MiOiJGaXRiaXQiLCJ0eXAiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZXMiOiJ3aHIgd251dCB3cHJvIHdzbGUgd2VjZyB3c29jIHdhY3Qgd294eSB3dGVtIHd3ZWkgd2NmIHdzZXQgd2xvYyB3cmVzIiwiZXhwIjoxNzAzMDIxMTc0LCJpYXQiOjE3MDI5OTIzNzR9.xJ6Vu4FuruSW6GiLL_PK603TU_ex0fhlkAmHkmPTeV8', 
+            'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIyM1JKUzkiLCJzdWIiOiI4WU42QkgiLCJpc3MiOiJGaXRiaXQiLCJ0eXAiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZXMiOiJ3aHIgd3BybyB3bnV0IHdzbGUgd2VjZyB3c29jIHdhY3Qgd294eSB3dGVtIHd3ZWkgd2NmIHdzZXQgd2xvYyB3cmVzIiwiZXhwIjoxNzAzMDk0NTc2LCJpYXQiOjE3MDMwNjU3NzZ9.j5b2gaXus-ysUsBXAgbUJ9vsnicauz-Ycczg7ct2AI0', 
         },
     })
         .then(response => response.json())
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     fetch('https://api.fitbit.com/1/user/-/activities/heart/date/'+date+'/1d/1sec.json', {
     headers: {
-        'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIyM1JKUzkiLCJzdWIiOiI4WU42QkgiLCJpc3MiOiJGaXRiaXQiLCJ0eXAiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZXMiOiJ3aHIgd251dCB3cHJvIHdzbGUgd2VjZyB3c29jIHdhY3Qgd294eSB3dGVtIHd3ZWkgd2NmIHdzZXQgd2xvYyB3cmVzIiwiZXhwIjoxNzAzMDIxMTc0LCJpYXQiOjE3MDI5OTIzNzR9.xJ6Vu4FuruSW6GiLL_PK603TU_ex0fhlkAmHkmPTeV8', 
+        'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIyM1JKUzkiLCJzdWIiOiI4WU42QkgiLCJpc3MiOiJGaXRiaXQiLCJ0eXAiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZXMiOiJ3aHIgd3BybyB3bnV0IHdzbGUgd2VjZyB3c29jIHdhY3Qgd294eSB3dGVtIHd3ZWkgd2NmIHdzZXQgd2xvYyB3cmVzIiwiZXhwIjoxNzAzMDk0NTc2LCJpYXQiOjE3MDMwNjU3NzZ9.j5b2gaXus-ysUsBXAgbUJ9vsnicauz-Ycczg7ct2AI0', 
         },
     })
     .then(response => response.json())

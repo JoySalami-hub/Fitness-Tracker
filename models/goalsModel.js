@@ -8,35 +8,35 @@ const goalSchema = mongoose.Schema(
         },
 
         steps: {
-            type: Number,
+            type: String,
         },
 
         weight: {
-            type: Number,
+            type: String,
         },
 
         distance: {
-            type: Number,
+            type: String,
         },
 
         heartRate: {
-            type: Number,
+            type: String,
         },
 
         calorieIntake: {
-            type: Number,
+            type: String,
         },
 
         sleep: {
-            type: Number,
+            type: String,
         },
 
         exercise: {
-            type: Number,
+            type: String,
         },
 
         workout: {
-            type: Number,
+            type: String,
         },
     });
 

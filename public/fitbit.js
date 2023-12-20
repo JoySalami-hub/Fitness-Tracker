@@ -1,11 +1,9 @@
 console.log("test");
-const access_token = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIyM1JKUzkiLCJzdWIiOiI4WU42QkgiLCJpc3MiOiJGaXRiaXQiLCJ0eXAiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZXMiOiJ3aHIgd251dCB3cHJvIHdzbGUgd2VjZyB3c29jIHdhY3Qgd294eSB3dGVtIHd3ZWkgd2NmIHdzZXQgd2xvYyB3cmVzIiwiZXhwIjoxNzAyOTYyNzM0LCJpYXQiOjE3MDI5MzM5MzR9.XN4LJnPLxptSZBzLcNt0JJi9UzhRKPE-48CDqAtPpx4";
+const access_token = "";
 
 const { exec } = require('node:child_process');
 
-var date = "2023-12-16";
-
-
+var date = new Date().toJSON().slice(0,10);
 
 // GET profile data
 const curlCommand = 'curl -i -H "Authorization: Bearer '+access_token+'"  \
@@ -22,8 +20,6 @@ exec(curlCommand, (error, stdout, stderr) => {
 });
 
 // GET steps, floors, distance travelled data, calories burnt
-
-
 const curlCommand2 = 'curl -H "Authorization: Bearer '+access_token+'"  \
 https://api.fitbit.com/1/user/-/activities/date/' + date +'.json';
 
@@ -55,9 +51,6 @@ exec(curlCommand2, (error, stdout, stderr) => {
 });
 
 // Get Heart rate data
-
-
-
 const curlCommand3 = 'curl -i -H "Authorization: Bearer '+access_token+'"  \
 https://api.fitbit.com/1/user/-/activities/heart/date/'+date+'/1d/1sec.json';
 
@@ -73,7 +66,6 @@ exec(curlCommand3, (error, stdout, stderr) => {
 
 
 // Get Sleep data
-
 const curlCommand4 = 'curl -H "Authorization: Bearer '+access_token+'"  \
 https://api.fitbit.com/1.2/user/-/sleep/date/'+date+'.json';
 
@@ -101,6 +93,4 @@ const awake = JSON.parse(stdout).summary.stages.wake;
 console.log(awake);
 
 console.log("\n\n\n");
-
-
 });
