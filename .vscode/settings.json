@@ -1,0 +1,8 @@
+{
+    "appService.zipIgnorePattern": [
+        "node_modules{,/**}",
+        ".vscode{,/**}"
+    ],
+    "appService.defaultWebAppToDeploy": "/subscriptions/410acbd4-2308-410e-9e2d-3d29a81701fb/resourceGroups/ProjectPulse/providers/Microsoft.Web/sites/projectpulse",
+    "appService.deploySubpath": "."
+}
